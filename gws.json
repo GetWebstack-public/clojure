@@ -1,0 +1,21 @@
+{
+  "name": "clojure",
+  "version": "1.0.0",
+  "services": [
+    {
+      "name": "clojure",
+      "path": ".",
+      "port": 3000,
+      "dockerfile": ".gws/Dockerfile",
+      "manifests": ".gws"
+    }
+  ],
+  "provision": {
+    "environments": {
+      "dev": {
+        "type": "k3d",
+        "default": true
+      }
+    }
+  }
+}
