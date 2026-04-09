@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: clojure
+  namespace: clojure
+  labels:
+    app: clojure
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: clojure
+  template:
+    metadata:
+      labels:
+        app: clojure
+    spec:
+      containers:
+      - name: clojure
+        image: clojure
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 3000
+          name: http
+          protocol: TCP
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "200m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+      restartPolicy: Always
