@@ -1,7 +1,7 @@
-FROM clojure:lein-2.11.2-alpine
+FROM clojure:temurin-21-lein-bookworm-slim
 WORKDIR /app
 COPY project.clj .
-RUN lein deps
+RUN lein deps && lein ring
 COPY src ./src
 EXPOSE 3000
-CMD ["lein", "run"]
+CMD ["lein", "ring", "server-headless"]

@@ -6,4 +6,8 @@
                  [compojure "1.7.0"]]
   :main ^:skip-aot clojure-app.core
   :target-path "target/%s"
+  :plugins [[lein-ring "0.12.5"]]
+  :ring {:handler clojure-app.core/app
+         :port 3000
+         :host "0.0.0.0"}
   :profiles {:uberjar {:aot :all :jvm-opts ["-Dclojure.compiler.direct-linking=true"]}})
